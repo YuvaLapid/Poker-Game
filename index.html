@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Private Poker Room</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="bouncer-screen">
+        <div class="bouncer-box">
+            <h1>♣️ Private Room ♠️</h1>
+            <div class="input-group">
+                <input type="text" id="player-name" placeholder="Your Name" autocomplete="off">
+                <input type="password" id="room-code" placeholder="Room Code">
+            </div>
+            <button id="join-btn">JOIN TABLE</button>
+            <p id="error-msg" class="hidden">Invalid Code. Try again.</p>
+        </div>
+    </div>
+
+    <div id="main-app" class="hidden">
+        <main id="game-world">
+            <div class="poker-table">
+                
+                <div id="status-msg">Select an empty seat to join...</div>
+    
+                <div id="seats-container"></div>
+
+                <div class="community-cards">
+                    <div class="card empty"></div>
+                    <div class="card empty"></div>
+                    <div class="card empty"></div>
+                    <div class="card empty"></div>
+                    <div class="card empty"></div>
+                </div>
+            
+                <div class="pot-display">Pot: $0</div>
+
+                <button id="start-game-btn" class="hidden">DEAL HAND</button>
+        
+            </div>
+        </main>
+    
+        <footer id="controls-bar">
+            <div class="action-buttons">
+                <button class="btn fold">FOLD</button>
+                <button class="btn check">CHECK</button>
+                <button class="btn call">CALL</button>
+                <div class="raise-block">
+                    <input type="number" id="raise-input" value="100">
+                    <button class="btn raise">RAISE</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
